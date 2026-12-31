@@ -1,0 +1,9 @@
+# live state, logs, local config and secrets never belong in the repository
+state/
+*.log
+*.jsonl
+.env
+.secrets/
+__pycache__/
+*.pyc
+*.json.tmp
