@@ -3,10 +3,11 @@
 ## Command
 
 ```bash
-python3 research/replay.py --data-dir research/data
+python3 research/fetch_data.py --out data   # Hyperliquid candleSnapshot, needs network
+python3 research/replay.py --data-dir data
 ```
 
-Data: Hyperliquid `candleSnapshot` 15-minute candles for the 11 perp coins,
+Data (not committed; fetch with `research/fetch_data.py`): Hyperliquid `candleSnapshot` 15-minute candles for the 11 perp coins,
 2026-12-22 21:45 UTC → 2026-12-31 17:45 UTC (961 bars; the API's 10-day
 window, ending shortly before the submission). Fees 4.5 bps per side and
 funding drag 0.03%/day on open perp notional are approximated. The replay

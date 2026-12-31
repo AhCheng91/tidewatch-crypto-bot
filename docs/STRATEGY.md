@@ -259,7 +259,8 @@ so the tick prints an alert and exits 1.
 
 ## 13. Research
 
-`research/replay.py` replays the rule on stored 15-minute Hyperliquid
-candles (`data/hl_<COIN>_15m.csv`) and prints daily closes, the
-flat-day-adjusted 5-split MPPM and fee-adjusted returns. See
-`research/REPLAY.md` for the recorded results and their limits.
+`research/fetch_data.py` downloads 15-minute Hyperliquid candles into a
+local folder (`hl_<COIN>_15m.csv`), and `research/replay.py --data-dir`
+replays the rule on them, printing daily closes, the flat-day-adjusted
+5-split MPPM and fee-adjusted returns. See `research/REPLAY.md` for the
+recorded results and their limits.

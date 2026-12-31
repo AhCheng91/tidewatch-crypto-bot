@@ -39,8 +39,8 @@ Read [`docs/STRATEGY.md`](docs/STRATEGY.md) for the full rule set and
 | `strategy.py` | pure signal, sizing, stop, lock and order-tag maths (standard library only) |
 | `bot.py` | live tick engine (`tick`, `status`, `selftest`) against `https://api.predicted.gg` and Hyperliquid public candles |
 | `tests/` | 25 unit and fake-venue flow tests (`python3 -m unittest discover -s tests`) |
-| `research/replay.py` | replay of the rules on stored 15-minute Hyperliquid candles |
-| `research/data/` | the 15-minute candles used by `research/replay.py` (60 KB–70 KB per coin) |
+| `research/replay.py` | replay of the rules on stored 15-minute Hyperliquid candles (`--data-dir`) |
+| `research/fetch_data.py` | downloads the 15-minute Hyperliquid candles into a local `data/` folder for the replay |
 | `docs/STRATEGY.md` | full specification, state schema, venue notes, parameter table |
 | `AGENT.md` | instructions for AI coding agents working on this repository |
 
@@ -58,7 +58,8 @@ CT_API_KEY=... RACE_COMMIT8=<first 8 hex of the submitted commit> \
 CT_API_KEY=... python3 bot.py status
 
 # offline replay of the rules on the bundled 15-minute candles
-python3 research/replay.py --data-dir research/data
+python3 research/fetch_data.py --out data  # external network
+python3 research/replay.py --data-dir data
 ```
 
 The bot expects state at `TW_STATE_DIR` (default
